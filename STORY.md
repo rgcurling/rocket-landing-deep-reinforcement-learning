@@ -270,3 +270,7 @@ every frame."
 had help choosing these."
 
 Both were committed before training and are not changed afterward.
+
+**Predictions (exact words):** v4a: "0, I think thye might rush it." v4b: "Same
+as above". Out of 100, on the pad. Given after training finished but before
+anyone had looked at any results.
