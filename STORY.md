@@ -274,3 +274,39 @@ Both were committed before training and are not changed afterward.
 **Predictions (exact words):** v4a: "0, I think thye might rush it." v4b: "Same
 as above". Out of 100, on the pad. Given after training finished but before
 anyone had looked at any results.
+
+**Flights shown before the scores:** seed 10000 for both. videos/v4a_10000.mp4
+flew up and out of the area after 146 steps. videos/v4b_10000.mp4 touched down
+on the pad at step 794, kept firing its engines and timed out.
+
+**Reactions (exact words):** v4a: "hahah version a flew away". v4b: "version b
+was never told to stop but the landing was there".
+
+**Result:** the prediction was 0 on the pad for both. That was right for five of
+the six pilots. v4b seed 0 landed 2. 100 flights each:
+
+| Pilot | On pad | Landed off pad | Hit ground | Left screen | Timed out | Mean length |
+|---|---|---|---|---|---|---|
+| v4a, seed 0 | 0 | 0 | 11 | 81 | 8 | 396 |
+| v4a, seed 1 | 0 | 0 | 1 | 93 | 6 | 498 |
+| v4a, seed 2 | 0 | 0 | 0 | 31 | 69 | 749 |
+| v4b, seed 0 | 2 | 0 | 0 | 0 | 98 | 997 |
+| v4b, seed 1 | 0 | 0 | 0 | 0 | 100 | 1000 |
+| v4b, seed 2 | 0 | 0 | 0 | 0 | 100 | 1000 |
+
+**Timed out with both legs on the ground** (a separate count, landings are still
+counted the same way):
+
+- v4b seed 0: 48 of 98 on the final step, all 48 inside the pad. Their unbroken
+  contact at the end was 1 to 11 steps, median 2. Their first two-leg touchdown
+  was 25 to 300 steps before the end, median 156.
+- Another 48 of v4b seed 0's timeouts had both legs down earlier but not on the
+  final step. All 48 ended inside the pad.
+- The other five pilots: 0, and none of their timed out flights ever had both
+  legs down.
+
+**Paid landings during training:** 0 for all six pilots. v4b seed 0 landed once,
+not upright. Counted by replaying the training runs, which ended in identical
+networks.
+
+Both rewards are unchanged since the commit before training. Not explained yet.
