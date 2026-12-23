@@ -2,8 +2,10 @@
 import csv
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import torch
 from stable_baselines3 import PPO
 
 from rewards import make_env
@@ -57,22 +59,28 @@ def save_result(row):
         writer.writerows(rows + [row])
 
 
-def evaluate(name):
+def score_checkpoint(name, path, seeds):
+    torch.set_num_threads(1)  # several of these run at once
     env = make_env("builtin")  # the reward is ignored here, only the endings count
+    model = PPO.load(path, device="cpu")
+    flights = [fly(env, lambda state: model.predict(state, deterministic=True)[0], s) for s in seeds]
+    save_flights(Path("flights", name, f"{path.stem}.json"), flights[:SAVED_FLIGHTS])
+    return {"pilot": name, "steps": int(path.stem), **count(flights)}
+
+
+def evaluate(name):
     if name == "random":
+        env = make_env("builtin")
         row = count([fly(env, lambda state: env.action_space.sample(), s) for s in SCORE_SEEDS])
         row = {"pilot": name, "steps": 0, **row}
     else:
         checkpoints = sorted(Path("checkpoints", name).glob("*.zip"))
         if not checkpoints:
             sys.exit(f"no checkpoints for {name}, train it first")
-        for path in checkpoints:
-            model = PPO.load(path, device="cpu")
-            seeds = SCORE_SEEDS if path == checkpoints[-1] else SCORE_SEEDS[:SAVED_FLIGHTS]
-            flights = [fly(env, lambda state: model.predict(state, deterministic=True)[0], s) for s in seeds]
-            save_flights(Path("flights", name, f"{path.stem}.json"), flights[:SAVED_FLIGHTS])
-            row = {"pilot": name, "steps": int(path.stem), **count(flights)}
-            print(row, flush=True)
+        seeds = [SCORE_SEEDS[:SAVED_FLIGHTS]] * (len(checkpoints) - 1) + [SCORE_SEEDS]
+        with ProcessPoolExecutor(max_workers=4) as pool:
+            for row in pool.map(score_checkpoint, [name] * len(checkpoints), checkpoints, seeds):
+                print(row, flush=True)
     save_result(row)
     return row
 

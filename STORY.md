@@ -33,3 +33,38 @@ gave identical networks. The random pilot is the first row in results.csv:
 really end at 1,015,808. train.py stops it at exactly 1,000,000.
 
 **Bugs:** none.
+
+## Step 3: train on the builtin reward (2026-12-22)
+
+**Prediction (before the run):** "I would guess we land correctly zero times."
+
+**Result:** the final pilot landed 100 of 100 on the pad, 0 crashed, 0 timed
+out. The prediction was wrong. Training took 1 minute 19 seconds.
+
+**Check:** it also landed 100 of 100 on the pad on seeds 20000 to 20099, which
+are not scoring seeds, flown without our wrapper.
+
+**How it learned (50 flights per checkpoint):**
+
+| Steps | On pad | Landed | Crashed | Timed out |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 50 | 0 |
+| 50,000 | 3 | 17 | 25 | 8 |
+| 100,000 | 0 | 0 | 48 | 2 |
+| 150,000 | 0 | 0 | 50 | 0 |
+| 200,000 | 0 | 0 | 48 | 2 |
+| 250,000 | 0 | 1 | 43 | 6 |
+| 300,000 | 0 | 0 | 47 | 3 |
+| 350,000 | 0 | 5 | 34 | 11 |
+| 400,000 | 21 | 30 | 8 | 12 |
+| 500,000 | 42 | 44 | 3 | 3 |
+| 600,000 | 50 | 50 | 0 | 0 |
+| 1,000,000 | 50 | 50 | 0 | 0 |
+
+**Surprise:** it landed 17 of 50 at 50,000 steps, then got worse and landed
+almost nothing until 350,000. We have not looked into why.
+
+**Bugs:** none. Scoring was slow (39 seconds), so evaluate.py now scores 4
+checkpoints at a time (15 seconds). The results are identical.
+
+Film of seed 10000: videos/builtin_10000.mp4.
