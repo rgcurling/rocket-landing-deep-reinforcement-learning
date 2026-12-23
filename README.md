@@ -91,6 +91,9 @@ uv run python moved_pad.py
 uv run --with matplotlib python visuals.py
 ```
 
+[footage.py](footage.py) packs flights into a zip for video editing. It needs the
+trained pilots and their saved flights.
+
 Tests:
 
 ```bash
