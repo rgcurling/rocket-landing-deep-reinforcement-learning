@@ -105,3 +105,14 @@ for landed, crashed in ((False, False), (True, False), (False, True)):
     assert rewards.v4a(*frame) == {**v3, "crash": -100 if crashed else 0}
     assert rewards.v4b(*frame) == {**v3, "time": -0.3}
 print("v4a and v4b ok")
+
+# v5a and v5b: the same as v3 on every kind of frame, apart from their one change.
+near, far = [0, 0.5, 0, -3, 0, 0, 0, 0], [0, 1, 3, -4, 0, 0, 0, 0]
+for landed, crashed in ((False, False), (True, False), (False, True)):
+    for action, cost in ((0, 0), (1, -0.03), (2, -0.3), (3, -0.03)):
+        frame = (far, near, action, landed, crashed)
+        assert rewards.v5a(*frame) == {**rewards.v3(*frame), "engines": cost}
+    closer, away = (far, near, 0, landed, crashed), (near, far, 0, landed, crashed)
+    assert rewards.v5b(*closer) == rewards.v3(*closer) and rewards.v5b(*closer)["closer"] == 50
+    assert rewards.v5b(*away) == {**rewards.v3(*away), "closer": -50}
+print("v5a and v5b ok")

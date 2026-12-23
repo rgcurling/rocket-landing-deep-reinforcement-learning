@@ -36,10 +36,23 @@ def v4b(prev, state, action, landed, crashed):
     return {**v3(prev, state, action, landed, crashed), "time": -0.3}
 
 
+def v5a(prev, state, action, landed, crashed):
+    # engines cost: v3, but firing costs points (2 is the main engine, 1 and 3 the sides)
+    engines = {0: 0, 1: -0.03, 2: -0.3, 3: -0.03}[int(action)]
+    return {**v3(prev, state, action, landed, crashed), "engines": engines}
+
+
+def v5b(prev, state, action, landed, crashed):
+    # no free retreat: v3, but moving away loses what moving closer earns
+    before = hypot(prev[0], prev[1])
+    now = hypot(state[0], state[1])
+    return {**v3(prev, state, action, landed, crashed), "closer": 100 * (before - now)}
+
+
 # name -> reward(prev, state, action, landed, crashed) -> dict of named parts.
 # Never edit a reward that has been trained. Add v2, v3 and so on.
 # "builtin" passes the simulator's own reward through, only to test the setup.
-REWARDS = {"builtin": None, "v1": v1, "v2": v2, "v3": v3, "v4a": v4a, "v4b": v4b}
+REWARDS = {"builtin": None, "v1": v1, "v2": v2, "v3": v3, "v4a": v4a, "v4b": v4b, "v5a": v5a, "v5b": v5b}
 
 
 class RewardWrapper(gym.Wrapper):

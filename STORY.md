@@ -310,3 +310,34 @@ not upright. Counted by replaying the training runs, which ended in identical
 networks.
 
 Both rewards are unchanged since the commit before training. Not explained yet.
+
+### Is any pilot collecting points by moving back and forth? (2026-12-22)
+
+No new training. Average "closer" points per flight against how much closer the
+rocket really ended up (100 per unit, 100 scoring flights each):
+
+| Pilot | Paid | Real progress | Extra |
+|---|---|---|---|
+| v3, seed 0 | 135.0 | 133.3 | 1.7 |
+| v3, seed 1 | 37.8 | 23.0 | 14.8 |
+| v3, seed 2 | 84.1 | 66.7 | 17.4 |
+| v4b, seed 0 | 141.6 | 137.8 | 3.8 |
+| v4b, seed 1 | 6.2 | -109.2 | 115.3 |
+| v4b, seed 2 | 7.2 | -133.9 | 141.1 |
+| builtin, seed 0 | 138.9 | 137.1 | 1.8 |
+
+v4b seeds 1 and 2 ended farther from the pad than they started and were paid
+only 6 to 7 points. Their extra is from moving away for free, not from going
+back and forth. v3 seed 2 was paid about 10 points after step 500 with no real
+progress.
+
+## Rewards v5a and v5b (2026-12-22)
+
+**The rewards (exact words):** "Each is v3 with ONE change: v5a, engines cost:
+lose 0.3 per frame for the main engine and 0.03 for a side engine. v5b, no free
+retreat: moving away from the pad loses the same points that moving closer
+earns."
+
+**Help:** Ryan had help with these. Exact words: "Log that I had help."
+
+Both were committed before training and are not changed afterward.
