@@ -1,8 +1,8 @@
 # Story
 
-## Ideas (not built yet)
+## Ideas
 
-- **Moved pad test (final test):** move the landing pad left or right, with x
+- **Moved pad test (final test), built on 2026-12-23:** move the landing pad left or right, with x
   measured from the new pad, and fly the trained pilots without retraining to
   see how far they can adapt.
 
@@ -482,3 +482,94 @@ and 99.7 at 3,000,000, the highest average of any reward.
 **Films:** seed 0 pilots at 3,000,000 steps from the usual start (seed 10000),
 videos/<reward>_3m_10000.mp4. v3, v5a, v5b, v6 and builtin landed. v1 hit the
 ground, v2 and v4a left the area, v4b timed out.
+
+## Moved pad test (2026-12-23)
+
+**Tried:** moved the pad, its flat ground and its flags to nine positions and
+flew v5a, v5b, v6 and builtin (3,000,000 steps, seeds 0, 1 and 2) without
+retraining. 100 flights each on the usual starts. The pilot sees x measured from
+the new pad. The rocket still starts at the center of the screen and the screen
+edges do not move.
+
+**Check:** at position 0 all 12 pilots got the same scores as before, and their
+50 saved flights are identical to the earlier ones.
+
+**Result:** landed on the pad out of 100. The last four columns add up all three
+seeds, so they are out of 300.
+
+**v5a**
+
+| Pad | Seed 0 | Seed 1 | Seed 2 | Average | Landed off pad | Hit ground | Left screen | Timed out |
+|---|---|---|---|---|---|---|---|---|
+| -0.8 | 61 | 89 | 41 | 63.7 | 8 | 66 | 26 | 9 |
+| -0.6 | 77 | 94 | 51 | 74.0 | 9 | 50 | 8 | 11 |
+| -0.4 | 79 | 96 | 72 | 82.3 | 7 | 34 | 1 | 11 |
+| -0.2 | 92 | 100 | 79 | 90.3 | 8 | 12 | 0 | 9 |
+| 0 | 96 | 99 | 97 | 97.3 | 1 | 5 | 0 | 2 |
+| +0.2 | 95 | 100 | 98 | 97.7 | 0 | 1 | 0 | 6 |
+| +0.4 | 92 | 100 | 98 | 96.7 | 1 | 6 | 0 | 3 |
+| +0.6 | 91 | 98 | 94 | 94.3 | 1 | 14 | 1 | 1 |
+| +0.8 | 60 | 93 | 92 | 81.7 | 0 | 40 | 14 | 1 |
+
+Average over the eight moved positions: 85.1. Left side 77.6, right side 92.6.
+
+**v5b**
+
+| Pad | Seed 0 | Seed 1 | Seed 2 | Average | Landed off pad | Hit ground | Left screen | Timed out |
+|---|---|---|---|---|---|---|---|---|
+| -0.8 | 71 | 66 | 77 | 71.3 | 4 | 53 | 21 | 8 |
+| -0.6 | 84 | 84 | 84 | 84.0 | 0 | 28 | 15 | 5 |
+| -0.4 | 88 | 92 | 88 | 89.3 | 1 | 20 | 7 | 4 |
+| -0.2 | 90 | 99 | 94 | 94.3 | 0 | 10 | 1 | 6 |
+| 0 | 100 | 100 | 99 | 99.7 | 0 | 0 | 0 | 1 |
+| +0.2 | 99 | 98 | 98 | 98.3 | 2 | 2 | 0 | 1 |
+| +0.4 | 96 | 95 | 92 | 94.3 | 1 | 10 | 1 | 5 |
+| +0.6 | 91 | 88 | 87 | 88.7 | 0 | 19 | 8 | 7 |
+| +0.8 | 82 | 85 | 69 | 78.7 | 0 | 44 | 15 | 5 |
+
+Average over the eight moved positions: 87.4. Left side 84.8, right side 90.0.
+
+**v6**
+
+| Pad | Seed 0 | Seed 1 | Seed 2 | Average | Landed off pad | Hit ground | Left screen | Timed out |
+|---|---|---|---|---|---|---|---|---|
+| -0.8 | 89 | 80 | 18 | 62.3 | 0 | 46 | 21 | 46 |
+| -0.6 | 94 | 90 | 36 | 73.3 | 0 | 19 | 10 | 51 |
+| -0.4 | 97 | 94 | 58 | 83.0 | 0 | 17 | 2 | 32 |
+| -0.2 | 98 | 100 | 75 | 91.0 | 1 | 4 | 0 | 22 |
+| 0 | 99 | 100 | 77 | 92.0 | 0 | 4 | 0 | 20 |
+| +0.2 | 99 | 99 | 80 | 92.7 | 0 | 1 | 0 | 21 |
+| +0.4 | 93 | 99 | 71 | 87.7 | 1 | 12 | 0 | 24 |
+| +0.6 | 89 | 99 | 62 | 83.3 | 2 | 22 | 0 | 26 |
+| +0.8 | 82 | 91 | 58 | 77.0 | 1 | 27 | 4 | 37 |
+
+Average over the eight moved positions: 81.3. Left side 77.4, right side 85.2.
+
+**builtin**
+
+| Pad | Seed 0 | Seed 1 | Seed 2 | Average | Landed off pad | Hit ground | Left screen | Timed out |
+|---|---|---|---|---|---|---|---|---|
+| -0.8 | 54 | 54 | 60 | 56.0 | 0 | 102 | 19 | 11 |
+| -0.6 | 70 | 70 | 73 | 71.0 | 3 | 71 | 8 | 5 |
+| -0.4 | 83 | 85 | 79 | 82.3 | 3 | 41 | 5 | 4 |
+| -0.2 | 90 | 93 | 92 | 91.7 | 2 | 21 | 0 | 2 |
+| 0 | 98 | 95 | 98 | 97.0 | 0 | 8 | 0 | 1 |
+| +0.2 | 99 | 94 | 96 | 96.3 | 0 | 5 | 0 | 6 |
+| +0.4 | 96 | 85 | 84 | 88.3 | 1 | 27 | 0 | 7 |
+| +0.6 | 89 | 73 | 67 | 76.3 | 0 | 60 | 0 | 11 |
+| +0.8 | 79 | 55 | 51 | 61.7 | 0 | 102 | 0 | 13 |
+
+Average over the eight moved positions: 78.0. Left side 75.2, right side 80.7.
+
+**What the numbers show:** every reward landed less often as the pad moved
+toward the edge, and every reward did worse on the left than on the right. Not
+explained yet.
+
+**Bug found by testing:** the first version rebuilt the ground after each reset.
+It matched the simulator in 19 of 20 test flights and differed by less than a
+millionth in the other. It now runs the simulator's own reset with only the pad
+position changed, which matches exactly.
+
+Chart: charts/moved_pad.png. Films of v5a seed 0 from the usual start at every
+position: videos/moved_pad/. It landed on the pad in eight and timed out on the
+pad at -0.2.

@@ -42,7 +42,7 @@ def count(flights):
 
 def save_flights(path, flights):
     path.parent.mkdir(parents=True, exist_ok=True)
-    short = [{"end": f["end"], "f": [[round(v, 4) for v in row] for row in f["f"]]} for f in flights]
+    short = [{**f, "f": [[round(v, 4) for v in row] for row in f["f"]]} for f in flights]
     path.write_text(json.dumps(short, separators=(",", ":")))
 
 
