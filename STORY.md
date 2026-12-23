@@ -169,3 +169,7 @@ once. NEW. Lose: crashing, 1000, once. Hitting the ground and leaving the
 screen both count."
 
 v2 was committed before training and is not changed afterward.
+
+**Prediction (exact words):** "lets say 45 now because thye cna actually be
+encouraged to slow down". Out of 100, on the pad. Given after training finished
+but before anyone had looked at any results.
