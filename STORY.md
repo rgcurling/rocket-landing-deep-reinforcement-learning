@@ -173,3 +173,27 @@ v2 was committed before training and is not changed afterward.
 **Prediction (exact words):** "lets say 45 now because thye cna actually be
 encouraged to slow down". Out of 100, on the pad. Given after training finished
 but before anyone had looked at any results.
+
+**Flight shown before the scores:** seed 10000, videos/v2_10000.mp4. Crashed
+right of the pad (x = 0.73) after 102 steps.
+
+**Reaction (exact words):** "It veered off and crashed towards the right."
+
+**Result:** v2 failed. The prediction was 45 on the pad. 100 flights each:
+
+| Pilot | On pad | Landed off pad | Hit ground | Left screen | Timed out | Mean length |
+|---|---|---|---|---|---|---|
+| v2, seed 0 | 0 | 1 | 97 | 2 | 0 | 138 |
+| v2, seed 1 | 0 | 0 | 0 | 0 | 100 | 1000 |
+| v2, seed 2 | 0 | 0 | 13 | 87 | 0 | 347 |
+
+**What the numbers show:**
+- The training logs show one landing in total: seed 0, in the batch ending at
+  737,280 steps, 1 flight of about 150 in that batch. It was upright, so the
+  1000 was paid once. Seeds 1 and 2 show none.
+- At the 50,000 to 200,000 step checkpoints, every flight on every seed left
+  the screen.
+- Seed 1 timed out in 0 of 50 flights up to 800,000 steps and in 50 of 50 at
+  950,000 and 1,000,000.
+
+v2 is unchanged since the commit before training. Not explained yet.
