@@ -400,3 +400,44 @@ v6 was committed before training and is not changed afterward.
 
 **Prediction:** none given. Exact words: "I am not sure I kinda jsut want to
 test these out and see". Said before anyone had looked at any results.
+
+**Match with the original runs:** the long v5a runs are identical to the
+original v5a runs at every 100,000 steps up to 1,000,000, on all three seeds.
+
+**Flights shown before the scores:** seed 10000 for both, seed 0 pilots at
+3,000,000 steps. videos/v5a_3m_10000.mp4 landed upright on the pad after 270
+steps. videos/v6_3m_10000.mp4 landed upright on the pad after 260 steps.
+
+**Reaction (exact words):** "These look much better !"
+
+**Result:** 100 flights each.
+
+| Pilot | On pad at 1,000,000 | On pad at 3,000,000 | Landed off pad | Hit ground | Left screen | Timed out | Mean length |
+|---|---|---|---|---|---|---|---|
+| v5a, seed 0 | 0 | 96 | 0 | 3 | 0 | 1 | 304 |
+| v5a, seed 1 | 16 | 99 | 0 | 1 | 0 | 0 | 353 |
+| v5a, seed 2 | 0 | 97 | 1 | 1 | 0 | 1 | 308 |
+| v6, seed 0 | 0 | 99 | 0 | 1 | 0 | 0 | 290 |
+| v6, seed 1 | 0 | 100 | 0 | 0 | 0 | 0 | 356 |
+| v6, seed 2 | 0 | 77 | 0 | 3 | 0 | 20 | 467 |
+
+Columns after "On pad at 3,000,000" are also at 3,000,000. The average on the pad
+at 3,000,000 is 97.3 for v5a and 92.0 for v6.
+
+**Check on 100 fresh seeds (20000 to 20099), without our wrapper, on the pad:**
+v5a 96, 100, 100. v6 100, 100, 78.
+
+**v6 seed 2's 20 timeouts:** all ended inside the pad, 15 with both legs down
+for 753 to 805 unbroken steps. In the saved ones, the pilot kept firing side
+engines on the ground, so the simulator never counted a landing.
+
+**Surprise:** four of the six pilots almost never landed in the training logs,
+even at the end (v5a seeds 0 and 1, v6 seeds 1 and 2). v6 seed 1 has no paid
+landing in its logs, yet scored 100 of 100. In training the pilot picks actions
+partly at random, and in scoring it always picks its favourite. Flown the
+training way for 40 flights each, those four mostly timed out sitting on the
+ground with both legs down, firing an engine on 53 to 63 percent of the frames
+there. v5a seed 2 and v6 seed 0 do land in training by the end (89 and 100
+percent of the last logged batch).
+
+Both rewards are unchanged since the commit before training.
