@@ -37,7 +37,7 @@ landings, never by reward total.
 ## How we work
 - You may write every file. After each step, run it, show me the result,
   explain it in a few sentences, then wait for me.
-- Ask me to predict the result before each training run.
+- Don't ask me for predictions. Just show me results when they're ready.
 - If a reward fails, show me a flight first. We work out why together before
   you change anything.
 - Never overwrite a reward. Save v1, v2, v3.

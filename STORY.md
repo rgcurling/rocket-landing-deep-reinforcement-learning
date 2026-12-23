@@ -441,3 +441,11 @@ there. v5a seed 2 and v6 seed 0 do land in training by the end (89 and 100
 percent of the last logged batch).
 
 Both rewards are unchanged since the commit before training.
+
+## Every reward at 3,000,000 steps (2026-12-22)
+
+**Asked for (exact words):** "Stop asking me for predictions from now on". "Train
+v1, v2, v3, v4a, v4b, v5b and builtin for 3,000,000 steps on seeds 0, 1 and 2,
+with everything else the same."
+
+**Prediction:** none, by request. The rewards are unchanged from their first runs.
