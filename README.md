@@ -117,3 +117,7 @@ uv run python test_moved_pad.py
 - [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) for PPO
 - [RL Baselines3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo) for the training settings
 - Claude, by Anthropic, for writing the code and running the experiments with me
+
+## License
+
+[MIT](LICENSE)
