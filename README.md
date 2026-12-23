@@ -1,22 +1,10 @@
 # Rocket landing with deep reinforcement learning
 
-**Can I teach a small neural network to land a rocket using a reward I designed myself?**
+<img src="charts/landing.gif" alt="A rocket descends, straightens up and lands between two flags" width="300">
 
-Yes. The rocket flies in Gymnasium's LunarLander-v3, and the pilot is a small
-network trained with PPO. I threw away the simulator's own reward and wrote mine
-in plain English, one change at a time. The first versions dived into the pad,
-hovered until time ran out or flew off the screen. After 3,000,000 training
-steps, the best ones land on the pad almost every time.
-
-I built this with Claude's help. Claude wrote the code and ran the experiments.
-I designed the rewards, with help choosing the changes from v4a onward. The full
-log, including my wrong guesses, is in [STORY.md](STORY.md).
-
-## Results
-
-Each pilot flies the same 100 starts, and I count how many flights land on the
-pad. Every number is the average of three training runs (seeds 0, 1 and 2), with
-the three scores in brackets.
+**Can I teach a small neural network to land a rocket using a reward I designed
+myself?** Yes. After 3,000,000 training steps, three of my eight rewards land on
+the pad at least 92 times out of 100 on average.
 
 | Reward | What it pays for | 1,000,000 steps | 3,000,000 steps |
 |---|---|---|---|
@@ -30,30 +18,34 @@ the three scores in brackets.
 | v6 | v5a, and each leg on the ground earns 100 | 0.0 (0, 0, 0) | 92.0 (99, 100, 77) |
 | builtin | The simulator's own reward, for comparison | 97.7 (100, 93, 100) | 97.0 (98, 95, 98) |
 
-Random actions landed 0 of 100.
+Landings on the pad out of 100: the average of three training runs, with each run
+in brackets. Random actions landed 0.
+
+<img src="charts/moved_pad.png" alt="Four line charts of landings by pad position, for v5a, v5b, v6 and builtin. All four are highest near the center and fall toward both edges, more on the left." width="560">
+
+I also moved the pad without retraining. The pilots still landed most of the time.
+
+## The details
+
+**[How it works](docs/how-it-works.md)** explains the whole project in plain
+English, for anyone who knows Python but not reinforcement learning.
+
+I built this with Claude's help. Claude wrote the code and ran the experiments.
+I designed the rewards, with help choosing the changes from v4a onward. The full
+log, including my wrong guesses, is in [STORY.md](STORY.md).
 
 - **Training time mattered most.** At 1,000,000 steps, none of my rewards
   averaged more than 5.3. The simulator's own reward got there much sooner.
 - **v5a, v5b, v6 and builtin all work at 3,000,000 steps.** Three runs each are
   too few to say which of them is best.
-
-The rewards are in [rewards.py](rewards.py), and every score is in
-[results.csv](results.csv).
-
-## Moving the pad
-
-The pilots only ever trained with the pad in the middle. For the last test I
-moved it left and right, told them where they were relative to the new pad, and
-flew them without any retraining.
-
-![Four line charts of landings by pad position, for v5a, v5b, v6 and builtin. All four are highest near the center and fall toward both edges, more on the left.](charts/moved_pad.png)
-
-They still landed most of the time, and less often as the pad got closer to the
-edge. All four did worse on the left than on the right. I haven't worked out why.
-The numbers are in [moved_pad.csv](moved_pad.csv).
+- **Moving the pad:** landings drop as the pad nears the edge, and all four did
+  worse on the left than on the right. I haven't worked out why.
 
 Two films from the same start: [v1 diving into the pad](videos/v1_10000.mp4) and
 [v5a crossing the screen to a pad at the left edge](videos/moved_pad/v5a_3m_10000_pad-0.8.mp4).
+
+The rewards are in [rewards.py](rewards.py), and the scores are in
+[results.csv](results.csv) and [moved_pad.csv](moved_pad.csv).
 
 ## Run it
 
@@ -87,16 +79,6 @@ uv run python test_rewards.py
 uv run python test_pipeline.py
 uv run python test_moved_pad.py
 ```
-
-## How it works
-
-- **Training:** PPO with the RL Zoo settings for LunarLander, 16 rockets at once,
-  the same for every reward.
-- **Landed** means the simulator says the rocket came to rest. **On the pad**
-  means it did so within 0.2 of the pad's middle, where 1 is the screen edge.
-- **Crashed** covers hitting the ground and flying off the side. Flights stop at
-  1,000 steps.
-- Pilots are judged by landings, never by how much reward they collect.
 
 ## Limitations
 
