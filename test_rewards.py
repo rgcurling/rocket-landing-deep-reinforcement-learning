@@ -1,0 +1,64 @@
+"""Checks the reward wrapper and the landing counts: uv run python test_rewards.py"""
+import gymnasium as gym
+import numpy as np
+from gymnasium.envs.box2d.lunar_lander import heuristic
+
+import rewards
+from evaluate import count, fly
+
+calls = []
+
+
+def dummy(prev, state, action, landed, crashed):
+    calls.append((prev, state, landed, crashed))
+    return {"down": float(prev[1] - state[1]), "end": 5.0 * landed - 5.0 * crashed}
+
+
+rewards.REWARDS["dummy"] = dummy
+
+# Fly the same actions with and without the wrapper. The hand-written autopilot
+# lands some flights, and doing nothing crashes them.
+plain, builtin, ours = gym.make("LunarLander-v3"), rewards.make_env("builtin"), rewards.make_env("dummy")
+endings = {"landed": 0, "crashed": 0}
+for seed in range(20):
+    state, _ = plain.reset(seed=seed)
+    builtin.reset(seed=seed)
+    start, _ = ours.reset(seed=seed)
+    calls.clear()
+    total, done = 0.0, False
+    while not done:
+        action = heuristic(plain.unwrapped, state) if seed < 10 else 0
+        state, original, terminated, truncated, _ = plain.step(action)
+        assert builtin.step(action)[1] == original
+        ours_state, reward, _, _, info = ours.step(action)
+        assert np.array_equal(ours_state, state)
+        assert reward == sum(info["parts"].values())
+        total += reward
+        done = terminated or truncated
+    assert info["landed"] == (terminated and original == 100)
+    assert info["crashed"] == (terminated and original == -100)
+    endings["landed"] += info["landed"]
+    endings["crashed"] += info["crashed"]
+    assert np.isclose(sum(info["flight_parts"].values()), total)
+    # prev is always the state from the step before
+    assert np.array_equal(calls[0][0], start)
+    assert all(np.array_equal(b[0], a[1]) for a, b in zip(calls, calls[1:]))
+assert endings["landed"] and endings["crashed"], endings
+print("wrapper ok:", endings)
+
+# Never landing or crashing is a timeout at 1000 steps, not a crash.
+class Hover(gym.Wrapper):
+    def step(self, action):
+        state, _, _, truncated, info = self.env.step(0)
+        self.env.unwrapped.lander.position = (10, 10)
+        self.env.unwrapped.lander.linearVelocity = (0, 0)
+        return state, 0.0, False, truncated, info
+
+hover = rewards.RewardWrapper(Hover(gym.make("LunarLander-v3")), None)
+flight = fly(hover, lambda state: 0, 0)
+assert flight["end"] == "timeout" and len(flight["f"]) == 1000
+
+pad = count([{"end": e, "f": [[x, 0, 0, 0]]} for e, x in
+             [("landed", -0.1), ("landed", 0.2), ("crashed", 0.0), ("timeout", 0.0)]])
+assert pad == {"flights": 4, "landed_on_pad": 1, "landed": 2, "crashed": 1, "timeout": 1}
+print("scoring ok")
