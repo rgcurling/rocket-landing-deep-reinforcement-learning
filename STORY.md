@@ -341,3 +341,8 @@ earns."
 **Help:** Ryan had help with these. Exact words: "Log that I had help."
 
 Both were committed before training and are not changed afterward.
+
+**Predictions (exact words):** "Version B last time was pretty good it just
+needed to stop so I am going to go bold and say 65. Verison A I am not hopeful
+so I will say 5." Logged as v5b 65 and v5a 5, out of 100 on the pad. Given after
+training finished but before anyone had looked at any results.
