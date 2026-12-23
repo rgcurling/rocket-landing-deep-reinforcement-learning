@@ -116,3 +116,14 @@ for landed, crashed in ((False, False), (True, False), (False, True)):
     assert rewards.v5b(*closer) == rewards.v3(*closer) and rewards.v5b(*closer)["closer"] == 50
     assert rewards.v5b(*away) == {**rewards.v3(*away), "closer": -50}
 print("v5a and v5b ok")
+
+# v6: the same as v5a, plus 100 per leg that touches down and minus 100 per leg that lifts off.
+def legs(left, right):
+    return [0, 0, 0, 0, 0, 0, left, right]
+
+for before, after, points in (((0, 0), (1, 0), 100), ((1, 0), (1, 1), 100), ((0, 0), (1, 1), 200), ((1, 1), (1, 1), 0),
+                              ((1, 1), (0, 1), -100), ((1, 1), (0, 0), -200), ((1, 0), (0, 1), 0)):
+    for action in range(4):
+        frame = (legs(*before), legs(*after), action, False, False)
+        assert rewards.v6(*frame) == {**rewards.v5a(*frame), "legs": points}
+print("v6 ok")

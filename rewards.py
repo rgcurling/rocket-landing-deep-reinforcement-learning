@@ -49,10 +49,19 @@ def v5b(prev, state, action, landed, crashed):
     return {**v3(prev, state, action, landed, crashed), "closer": 100 * (before - now)}
 
 
+def v6(prev, state, action, landed, crashed):
+    # v5a, plus 100 when a leg touches the ground and minus 100 when it lifts off
+    legs = (state[6] - prev[6]) + (state[7] - prev[7])
+    return {**v5a(prev, state, action, landed, crashed), "legs": 100 * legs}
+
+
 # name -> reward(prev, state, action, landed, crashed) -> dict of named parts.
 # Never edit a reward that has been trained. Add v2, v3 and so on.
 # "builtin" passes the simulator's own reward through, only to test the setup.
-REWARDS = {"builtin": None, "v1": v1, "v2": v2, "v3": v3, "v4a": v4a, "v4b": v4b, "v5a": v5a, "v5b": v5b}
+REWARDS = {
+    "builtin": None, "v1": v1, "v2": v2, "v3": v3, "v4a": v4a, "v4b": v4b,
+    "v5a": v5a, "v5b": v5b, "v6": v6,
+}
 
 
 class RewardWrapper(gym.Wrapper):

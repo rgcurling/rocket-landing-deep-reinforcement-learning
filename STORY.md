@@ -379,3 +379,21 @@ videos/v5b_10000.mp4 climbed off the top of the screen and timed out.
 runs, which ended in identical networks.
 
 Both rewards are unchanged since the commit before training. Not explained yet.
+
+## Reward v6, and longer training (2026-12-22)
+
+**Asked:** what could the rocket earn between hovering over the pad and being
+fully landed? **Answer (exact words):** "Legs touching the ground. Don't show me
+the builtin reward yet."
+
+**The reward (exact words):** "v6 is v5a with ONE change: earn 100 when a leg
+touches the ground, lose 100 when that leg lifts off again."
+
+**Help:** Ryan had help with this one. Exact words: "Log that I had help."
+
+**Longer runs:** v6 and v5a, seeds 0, 1 and 2, 3,000,000 steps instead of
+1,000,000, with a checkpoint every 100,000 steps. All other settings are the
+same. Both are scored at 1,000,000 and at 3,000,000. The long runs are saved as
+v5a_3m and v6_3m, so the original v5a runs are kept.
+
+v6 was committed before training and is not changed afterward.

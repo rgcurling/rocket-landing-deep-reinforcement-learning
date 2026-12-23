@@ -47,12 +47,12 @@ def save_flights(path, flights):
 
 
 def save_result(row):
-    """One row per pilot. Scoring a pilot again replaces its row."""
+    """One row per pilot and step count. Scoring it again replaces the row."""
     path = Path("results.csv")
     rows = []
     if path.exists():
         with path.open(newline="") as file:
-            rows = [r for r in csv.DictReader(file) if r["pilot"] != row["pilot"]]
+            rows = [r for r in csv.DictReader(file) if (r["pilot"], int(r["steps"])) != (row["pilot"], row["steps"])]
     with path.open("w", newline="") as file:
         writer = csv.DictWriter(file, COLUMNS)
         writer.writeheader()
@@ -77,10 +77,15 @@ def evaluate(name):
         checkpoints = sorted(Path("checkpoints", name).glob("*.zip"))
         if not checkpoints:
             sys.exit(f"no checkpoints for {name}, train it first")
-        seeds = [SCORE_SEEDS[:SAVED_FLIGHTS]] * (len(checkpoints) - 1) + [SCORE_SEEDS]
+        # Score the last checkpoint, and 1,000,000 steps on the way there in a long run.
+        scored = {checkpoints[-1].stem, "1000000"}
+        seeds = [SCORE_SEEDS if c.stem in scored else SCORE_SEEDS[:SAVED_FLIGHTS] for c in checkpoints]
         with ProcessPoolExecutor(max_workers=4) as pool:
             for row in pool.map(score_checkpoint, [name] * len(checkpoints), checkpoints, seeds):
                 print(row, flush=True)
+                if row["flights"] == len(SCORE_SEEDS):
+                    save_result(row)
+        return row
     save_result(row)
     return row
 
