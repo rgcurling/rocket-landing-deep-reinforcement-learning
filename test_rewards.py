@@ -72,3 +72,17 @@ assert rewards.v1(at(0, 0.5), at(0, 1), 0, False, False) == {"closer": 0, "uprig
 assert rewards.v1(at(0, 0), at(0, 0), 0, True, False) == {"closer": 0, "upright_landing": 1000}
 assert rewards.v1(at(0, 0), at(0, 0, 0.3), 0, True, False) == {"closer": 0, "upright_landing": 0}
 print("v1 ok")
+
+# v2: the same as v1, plus -1000 once for hitting the ground or leaving the screen.
+assert rewards.v2(at(0, 1), at(0, 0.5), 0, False, False) == {"closer": 50, "upright_landing": 0, "crash": 0}
+assert rewards.v2(at(0, 0), at(0, 0), 0, True, False) == {"closer": 0, "upright_landing": 1000, "crash": 0}
+env = rewards.make_env("v2")
+for sideways in (0, 20):
+    env.reset(seed=0)
+    env.unwrapped.lander.linearVelocity = (sideways, 0)
+    done = False
+    while not done:
+        state, _, done, _, info = env.step(0)
+    assert (abs(state[0]) >= 1) == (sideways > 0)
+    assert info["parts"]["crash"] == info["flight_parts"]["crash"] == -1000
+print("v2 ok")

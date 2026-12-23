@@ -14,10 +14,15 @@ def v1(prev, state, action, landed, crashed):
     }
 
 
+def v2(prev, state, action, landed, crashed):
+    # crashed covers both hitting the ground and leaving the screen
+    return {**v1(prev, state, action, landed, crashed), "crash": -1000 if crashed else 0}
+
+
 # name -> reward(prev, state, action, landed, crashed) -> dict of named parts.
 # Never edit a reward that has been trained. Add v2, v3 and so on.
 # "builtin" passes the simulator's own reward through, only to test the setup.
-REWARDS = {"builtin": None, "v1": v1}
+REWARDS = {"builtin": None, "v1": v1, "v2": v2}
 
 
 class RewardWrapper(gym.Wrapper):

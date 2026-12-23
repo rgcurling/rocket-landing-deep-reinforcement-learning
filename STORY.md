@@ -157,3 +157,15 @@ onto the spot aggregisvely"
   pilot's flights would have earned about 138 for the same part.
 
 v1 is unchanged since the commit before training.
+
+**Why v1 failed (exact words):** "nothing in v1 tells it to slow down, and it
+never found the 1000 because it always crashed first."
+
+## Reward v2 (2026-12-22)
+
+**The reward (exact words):** "Same as v1 with one change: Earn: every frame it
+moves closer to the pad, 100 per unit of distance. Earn: landing upright, 1000,
+once. NEW. Lose: crashing, 1000, once. Hitting the ground and leaving the
+screen both count."
+
+v2 was committed before training and is not changed afterward.
