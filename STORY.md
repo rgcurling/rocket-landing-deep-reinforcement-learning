@@ -1,5 +1,11 @@
 # Story
 
+## Ideas (not built yet)
+
+- **Moved pad test (final test):** move the landing pad left or right, with x
+  measured from the new pad, and fly the trained pilots without retraining to
+  see how far they can adapt.
+
 ## Step 1: random actions (2026-12-22)
 
 **Tried:** set up the project and flew 100 flights with random actions, seeds
