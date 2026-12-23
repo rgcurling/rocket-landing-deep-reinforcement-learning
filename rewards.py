@@ -1,10 +1,23 @@
 """Our reward functions, and the wrapper that swaps them in for the simulator's own."""
+from math import hypot
+
 import gymnasium as gym
+
+
+def v1(prev, state, action, landed, crashed):
+    before = hypot(prev[0], prev[1])  # distance to the middle of the pad
+    now = hypot(state[0], state[1])
+    upright = abs(state[4]) < 0.2  # radians, about 11 degrees
+    return {
+        "closer": 100 * max(0, before - now),
+        "upright_landing": 1000 if landed and upright else 0,
+    }
+
 
 # name -> reward(prev, state, action, landed, crashed) -> dict of named parts.
 # Never edit a reward that has been trained. Add v2, v3 and so on.
 # "builtin" passes the simulator's own reward through, only to test the setup.
-REWARDS = {"builtin": None}
+REWARDS = {"builtin": None, "v1": v1}
 
 
 class RewardWrapper(gym.Wrapper):

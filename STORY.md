@@ -116,3 +116,16 @@ seed 1 landed 93 with 7 timeouts, seed 2 landed 100. No crashes.
 
 Films from the same start (seed 10000): videos/builtin_10000_at_50000.mp4,
 videos/builtin_10000_at_200000.mp4, videos/builtin_10000_at_600000.mp4.
+
+## Steps 4 and 5: our reward v1 (2026-12-22)
+
+**The reward (exact words):** "Earn: every frame the rocket moves closer to the
+pad, medium. The closer it moves on that frame, the more it earns. Earn:
+landing in an upright position, huge, once when it lands. Lose: nothing."
+
+**Details agreed before training:** medium is 100 per unit of distance closed,
+huge is 1000, upright is a tilt under 0.2 radians (about 11 degrees), and the
+landing counts anywhere, not only on the pad. Exact words: "Yes, anywhere. Keep
+it exactly as I said it."
+
+v1 was committed before training and is not changed afterward.

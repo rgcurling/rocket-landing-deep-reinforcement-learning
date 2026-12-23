@@ -62,3 +62,13 @@ pad = count([{"end": e, "f": [[x, 0, 0, 0]]} for e, x in
              [("landed", -0.1), ("landed", 0.2), ("crashed", 0.0), ("timeout", 0.0)]])
 assert pad == {"flights": 4, "landed_on_pad": 1, "landed": 2, "crashed": 1, "timeout": 1}
 print("scoring ok")
+
+def at(x, y, angle=0.0):
+    return [x, y, 0, 0, angle, 0, 0, 0]
+
+# v1: moving 0.5 closer, moving away, then landing upright and landing tilted.
+assert rewards.v1(at(0, 1), at(0, 0.5), 0, False, False) == {"closer": 50, "upright_landing": 0}
+assert rewards.v1(at(0, 0.5), at(0, 1), 0, False, False) == {"closer": 0, "upright_landing": 0}
+assert rewards.v1(at(0, 0), at(0, 0), 0, True, False) == {"closer": 0, "upright_landing": 1000}
+assert rewards.v1(at(0, 0), at(0, 0, 0.3), 0, True, False) == {"closer": 0, "upright_landing": 0}
+print("v1 ok")
