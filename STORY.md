@@ -129,3 +129,7 @@ landing counts anywhere, not only on the pad. Exact words: "Yes, anywhere. Keep
 it exactly as I said it."
 
 v1 was committed before training and is not changed afterward.
+
+**Prediction (exact words):** "45, because I think it will usually go for the
+big landing reward". Out of 100, on the pad. Given after training finished but
+before anyone had looked at any results.
