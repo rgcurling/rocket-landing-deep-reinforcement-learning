@@ -197,3 +197,20 @@ right of the pad (x = 0.73) after 102 steps.
   950,000 and 1,000,000.
 
 v2 is unchanged since the commit before training. Not explained yet.
+
+**Why v2 failed (exact words):** "seed 1 stays up to avoid losing 1000, because
+it never learned that landing pays."
+
+**Guess, not a finding (exact words):** "My guess for the early flights is that
+leaving the screen delays the punishment."
+
+## Reward v3 (2026-12-22)
+
+**The reward (exact words):** "Same as v2 with one change: NEW. Speed: every
+frame it slows down, earn 100 per unit of speed lost. Every frame it speeds up,
+lose 100 per unit of speed gained."
+
+**Detail:** speed combines the sideways and vertical speeds the simulator
+reports.
+
+v3 was committed before training and is not changed afterward.

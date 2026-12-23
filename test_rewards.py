@@ -86,3 +86,14 @@ for sideways in (0, 20):
     assert (abs(state[0]) >= 1) == (sideways > 0)
     assert info["parts"]["crash"] == info["flight_parts"]["crash"] == -1000
 print("v2 ok")
+
+# v3: the same as v2, plus 100 per unit of speed lost and minus 100 per unit gained.
+def moving(vx, vy):
+    return [0, 1, vx, vy, 0, 0, 0, 0]
+
+same = {"closer": 0, "upright_landing": 0, "crash": 0}
+assert rewards.v3(moving(3, -4), moving(0, -3), 0, False, False) == {**same, "speed": 200}
+assert rewards.v3(moving(0, -3), moving(3, -4), 0, False, False) == {**same, "speed": -200}
+assert rewards.v3(moving(0, -3), moving(3, 0), 0, False, False) == {**same, "speed": 0}
+assert rewards.v3(moving(0, 0), moving(0, 0), 0, False, True) == {**same, "crash": -1000, "speed": 0}
+print("v3 ok")

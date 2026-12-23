@@ -19,10 +19,17 @@ def v2(prev, state, action, landed, crashed):
     return {**v1(prev, state, action, landed, crashed), "crash": -1000 if crashed else 0}
 
 
+def v3(prev, state, action, landed, crashed):
+    before = hypot(prev[2], prev[3])  # speed, from the sideways and vertical parts
+    now = hypot(state[2], state[3])
+    # positive when it slows down, negative when it speeds up
+    return {**v2(prev, state, action, landed, crashed), "speed": 100 * (before - now)}
+
+
 # name -> reward(prev, state, action, landed, crashed) -> dict of named parts.
 # Never edit a reward that has been trained. Add v2, v3 and so on.
 # "builtin" passes the simulator's own reward through, only to test the setup.
-REWARDS = {"builtin": None, "v1": v1, "v2": v2}
+REWARDS = {"builtin": None, "v1": v1, "v2": v2, "v3": v3}
 
 
 class RewardWrapper(gym.Wrapper):
