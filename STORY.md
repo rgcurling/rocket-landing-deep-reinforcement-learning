@@ -255,3 +255,18 @@ replaying the training runs, which ended in identical networks.
 them left the screen.
 
 v3 is unchanged since the commit before training. Not explained yet.
+
+**Why v3 rarely landed (exact words):** "nothing tells it to hurry, and touching
+down pays almost nothing while risking 1000. It has never been paid for
+landing."
+
+## Rewards v4a and v4b (2026-12-22)
+
+**The rewards (exact words):** "Make two rewards. Each is v3 with ONE change:
+v4a, less fear: crashing costs 100 instead of 1000. v4b, hurry up: lose 0.3
+every frame."
+
+**Help:** Ryan had help choosing these two changes. Exact words: "Log that I
+had help choosing these."
+
+Both were committed before training and are not changed afterward.

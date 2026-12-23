@@ -26,10 +26,20 @@ def v3(prev, state, action, landed, crashed):
     return {**v2(prev, state, action, landed, crashed), "speed": 100 * (before - now)}
 
 
+def v4a(prev, state, action, landed, crashed):
+    # less fear: v3, but crashing costs 100 instead of 1000
+    return {**v3(prev, state, action, landed, crashed), "crash": -100 if crashed else 0}
+
+
+def v4b(prev, state, action, landed, crashed):
+    # hurry up: v3, but every frame costs 0.3
+    return {**v3(prev, state, action, landed, crashed), "time": -0.3}
+
+
 # name -> reward(prev, state, action, landed, crashed) -> dict of named parts.
 # Never edit a reward that has been trained. Add v2, v3 and so on.
 # "builtin" passes the simulator's own reward through, only to test the setup.
-REWARDS = {"builtin": None, "v1": v1, "v2": v2, "v3": v3}
+REWARDS = {"builtin": None, "v1": v1, "v2": v2, "v3": v3, "v4a": v4a, "v4b": v4b}
 
 
 class RewardWrapper(gym.Wrapper):

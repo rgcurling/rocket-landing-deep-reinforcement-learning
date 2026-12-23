@@ -97,3 +97,11 @@ assert rewards.v3(moving(0, -3), moving(3, -4), 0, False, False) == {**same, "sp
 assert rewards.v3(moving(0, -3), moving(3, 0), 0, False, False) == {**same, "speed": 0}
 assert rewards.v3(moving(0, 0), moving(0, 0), 0, False, True) == {**same, "crash": -1000, "speed": 0}
 print("v3 ok")
+
+# v4a and v4b: the same as v3 on every kind of frame, apart from their one change.
+for landed, crashed in ((False, False), (True, False), (False, True)):
+    frame = ([0, 1, 3, -4, 0, 0, 0, 0], [0, 0.5, 0, -3, 0, 0, 0, 0], 0, landed, crashed)
+    v3 = rewards.v3(*frame)
+    assert rewards.v4a(*frame) == {**v3, "crash": -100 if crashed else 0}
+    assert rewards.v4b(*frame) == {**v3, "time": -0.3}
+print("v4a and v4b ok")
