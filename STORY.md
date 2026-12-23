@@ -397,3 +397,6 @@ same. Both are scored at 1,000,000 and at 3,000,000. The long runs are saved as
 v5a_3m and v6_3m, so the original v5a runs are kept.
 
 v6 was committed before training and is not changed afterward.
+
+**Prediction:** none given. Exact words: "I am not sure I kinda jsut want to
+test these out and see". Said before anyone had looked at any results.
