@@ -449,3 +449,36 @@ v1, v2, v3, v4a, v4b, v5b and builtin for 3,000,000 steps on seeds 0, 1 and 2,
 with everything else the same."
 
 **Prediction:** none, by request. The rewards are unchanged from their first runs.
+
+**Result: landed on the pad out of 100, every reward at both step counts:**
+
+| Reward | Steps | Seed 0 | Seed 1 | Seed 2 | Average |
+|---|---|---|---|---|---|
+| v1 | 1,000,000 | 5 | 1 | 1 | 2.3 |
+| v1 | 3,000,000 | 0 | 0 | 0 | 0.0 |
+| v2 | 1,000,000 | 0 | 0 | 0 | 0.0 |
+| v2 | 3,000,000 | 0 | 0 | 0 | 0.0 |
+| v3 | 1,000,000 | 14 | 0 | 0 | 4.7 |
+| v3 | 3,000,000 | 96 | 61 | 0 | 52.3 |
+| v4a | 1,000,000 | 0 | 0 | 0 | 0.0 |
+| v4a | 3,000,000 | 0 | 0 | 0 | 0.0 |
+| v4b | 1,000,000 | 2 | 0 | 0 | 0.7 |
+| v4b | 3,000,000 | 18 | 0 | 99 | 39.0 |
+| v5a | 1,000,000 | 0 | 16 | 0 | 5.3 |
+| v5a | 3,000,000 | 96 | 99 | 97 | 97.3 |
+| v5b | 1,000,000 | 0 | 0 | 1 | 0.3 |
+| v5b | 3,000,000 | 100 | 100 | 99 | 99.7 |
+| v6 | 1,000,000 | 0 | 0 | 0 | 0.0 |
+| v6 | 3,000,000 | 99 | 100 | 77 | 92.0 |
+| builtin | 1,000,000 | 100 | 93 | 100 | 97.7 |
+| builtin | 3,000,000 | 98 | 95 | 98 | 97.0 |
+
+**Match with the original runs:** all 21 new runs are identical to the originals
+at every 100,000 steps up to 1,000,000, and the scores there are the same.
+
+**Surprise:** v5b averaged 0.3 at 1,000,000 steps, against a prediction of 65,
+and 99.7 at 3,000,000, the highest average of any reward.
+
+**Films:** seed 0 pilots at 3,000,000 steps from the usual start (seed 10000),
+videos/<reward>_3m_10000.mp4. v3, v5a, v5b, v6 and builtin landed. v1 hit the
+ground, v2 and v4a left the area, v4b timed out.
