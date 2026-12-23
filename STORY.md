@@ -218,3 +218,40 @@ v3 was committed before training and is not changed afterward.
 **Prediction (exact words):** "I think 10, because I have over guesed on my
 others and want to realatistc." Out of 100, on the pad. Given after training
 finished but before anyone had looked at any results.
+
+**Flight shown before the scores:** seed 10000, videos/v3_10000.mp4. Timed out
+at 1000 steps, in the air just above the middle of the pad.
+
+**Reaction (exact words):** "wow I noticed the rocket seems to be a lot closer
+and lined up with the target but is hesitant to land"
+
+**Result:** the prediction was 10 on the pad. Seed 0 landed 14, the most of any
+of our rewards so far. Seeds 1 and 2 landed 0. 100 flights each:
+
+| Pilot | On pad | Landed off pad | Hit ground | Left screen | Timed out | Mean length |
+|---|---|---|---|---|---|---|
+| v3, seed 0 | 14 | 0 | 0 | 0 | 86 | 994 |
+| v3, seed 1 | 0 | 0 | 0 | 0 | 100 | 1000 |
+| v3, seed 2 | 0 | 0 | 0 | 0 | 100 | 1000 |
+
+**Flights that timed out** (height 0 is the pad, flights start at about 1.4,
+"sinking" means lower than 100 steps earlier):
+
+| Pilot | Timed out | Mean final height | Range | Sinking | Mean drop in last 100 steps |
+|---|---|---|---|---|---|
+| Seed 0 | 86 | 0.07 | 0.00 to 0.20 | 86 | 0.091 |
+| Seed 1 | 100 | 1.17 | 1.12 to 1.21 | 76 | 0.007 |
+| Seed 2 | 100 | 0.74 | 0.68 to 0.79 | 47 | -0.004 (a small rise) |
+
+8 of seed 0's 86 timeouts had both legs on the ground when time ran out.
+
+**Landings during training:** seed 0 landed 1 of 4,208 flights, seed 1 landed 0
+of 4,178, seed 2 landed 2 of 4,240. All three were off the pad and tilted 14 to
+21 degrees, so none counted as upright and the 1000 was never paid. Counted by
+replaying the training runs, which ended in identical networks.
+
+**Crashes:** no v3 pilot crashed in its 100 scored flights. From 50,000 to
+450,000 steps, every checkpoint flight on every seed crashed, and nearly all of
+them left the screen.
+
+v3 is unchanged since the commit before training. Not explained yet.
