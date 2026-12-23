@@ -68,3 +68,45 @@ almost nothing until 350,000. We have not looked into why.
 checkpoints at a time (15 seconds). The results are identical.
 
 Film of seed 10000: videos/builtin_10000.mp4.
+
+### The dip: numbers before explanations (2026-12-22)
+
+**Asked for (exact words):** "Then train builtin on seeds 1 and 2 to see if the
+dip happens again. Don't explain it until we have the numbers."
+
+**Prediction:** none recorded. Claude did not ask for one before these two runs.
+
+**Seed 0, 50 flights per checkpoint.** "Off the side" is the part of crashed
+where the rocket left the area (|x| >= 1) instead of hitting the ground.
+
+| Steps | Landed | Crashed | Off the side | Timed out | Mean flight length |
+|---|---|---|---|---|---|
+| 50,000 | 17 | 25 | 3 | 8 | 495 |
+| 100,000 | 0 | 48 | 47 | 2 | 385 |
+| 150,000 | 0 | 50 | 50 | 0 | 347 |
+| 200,000 | 0 | 48 | 48 | 2 | 403 |
+| 250,000 | 1 | 43 | 42 | 6 | 514 |
+| 300,000 | 0 | 47 | 45 | 3 | 488 |
+| 350,000 | 5 | 34 | 28 | 11 | 644 |
+| 400,000 | 30 | 8 | 0 | 12 | 653 |
+
+**Landed out of 50, by training seed:**
+
+| Steps | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| 50,000 | 17 | 0 | 11 |
+| 100,000 | 0 | 9 | 0 |
+| 150,000 | 0 | 3 | 0 |
+| 200,000 | 0 | 0 | 0 |
+| 250,000 | 1 | 4 | 0 |
+| 300,000 | 0 | 5 | 0 |
+| 350,000 | 5 | 12 | 1 |
+| 400,000 | 30 | 31 | 18 |
+
+**Final scores (100 flights, all landings on the pad):** seed 0 landed 100,
+seed 1 landed 93 with 7 timeouts, seed 2 landed 100. No crashes.
+
+**Result:** the dip happened on all three seeds. Not explained yet.
+
+Films from the same start (seed 10000): videos/builtin_10000_at_50000.mp4,
+videos/builtin_10000_at_200000.mp4, videos/builtin_10000_at_600000.mp4.

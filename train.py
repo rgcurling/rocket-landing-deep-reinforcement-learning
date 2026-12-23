@@ -1,4 +1,4 @@
-"""Train one pilot: uv run python train.py <reward name>"""
+"""Train one pilot: uv run python train.py <reward name> [seed]"""
 import sys
 from pathlib import Path
 
@@ -43,9 +43,10 @@ class Recorder(BaseCallback):
         self.flights = []
 
 
-def train(name, steps=1_000_000):
-    folder = Path("checkpoints") / name
-    folder.mkdir(parents=True)  # fails if this reward was already trained, so nothing is overwritten
+def train(name, seed=0, steps=1_000_000):
+    pilot = name if seed == 0 else f"{name}_seed{seed}"
+    folder = Path("checkpoints") / pilot
+    folder.mkdir(parents=True)  # fails if this pilot was already trained, so nothing is overwritten
     # RL Zoo settings for LunarLander-v3. Identical for every reward.
     model = PPO(
         "MlpPolicy",
@@ -56,14 +57,14 @@ def train(name, steps=1_000_000):
         gamma=0.999,
         n_epochs=4,
         ent_coef=0.01,
-        seed=0,
+        seed=seed,
         device="cpu",
     )
-    model.set_logger(configure(f"logs/{name}", ["stdout", "csv"]))
+    model.set_logger(configure(f"logs/{pilot}", ["stdout", "csv"]))
     model.learn(steps, callback=Recorder(folder, steps))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in REWARDS:
-        sys.exit(f"usage: uv run python train.py <{'|'.join(REWARDS)}>")
-    train(sys.argv[1])
+    if len(sys.argv) not in (2, 3) or sys.argv[1] not in REWARDS:
+        sys.exit(f"usage: uv run python train.py <{'|'.join(REWARDS)}> [seed]")
+    train(sys.argv[1], seed=int(sys.argv[2]) if len(sys.argv) == 3 else 0)

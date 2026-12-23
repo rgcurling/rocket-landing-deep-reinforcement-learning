@@ -1,3 +1,5 @@
 pilot,steps,flights,landed_on_pad,landed,crashed,timeout
 random,0,100,0,0,100,0
 builtin,1000000,100,100,100,0,0
+builtin_seed1,1000000,100,93,93,0,7
+builtin_seed2,1000000,100,100,100,0,0

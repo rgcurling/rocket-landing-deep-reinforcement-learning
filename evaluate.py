@@ -1,4 +1,4 @@
-"""Score a trained pilot and save its flights: uv run python evaluate.py <reward name|random>"""
+"""Score a trained pilot and save its flights: uv run python evaluate.py <pilot|random>"""
 import csv
 import json
 import sys
@@ -87,5 +87,5 @@ def evaluate(name):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("usage: uv run python evaluate.py <reward name|random>")
+        sys.exit("usage: uv run python evaluate.py <pilot|random>")
     print("scored:", evaluate(sys.argv[1]))
