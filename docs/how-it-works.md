@@ -21,7 +21,10 @@ and picks 1 of 4 actions.
 | 6 | Spin | How fast the angle is changing |
 | 7, 8 | Left and right leg | 1 if that leg touches the ground, otherwise 0 |
 
-It never sees the picture, or the shape of the ground.
+<img src="../charts/what_it_sees.png" alt="A rocket above the pad, labeled with the 8 numbers the pilot gets at that moment" width="600">
+
+The orange arrow is its speed. The pilot gets only the numbers, never the picture
+or the shape of the ground.
 
 **What it can do** ([source](https://github.com/Farama-Foundation/Gymnasium/blob/v1.4.0/gymnasium/envs/box2d/lunar_lander.py#L100-L103)): nothing,
 fire the left engine, fire the main engine, or fire the right engine.
@@ -68,6 +71,12 @@ its favorite.
 There are two separate small networks
 ([default sizes](https://github.com/DLR-RM/stable-baselines3/blob/v2.9.2/stable_baselines3/common/policies.py#L500)):
 
+```mermaid
+flowchart LR
+    S["8 numbers"] --> P1["64, Tanh"] --> P2["64, Tanh"] --> P3["Pilot: 4 action probabilities"]
+    S --> C1["64, Tanh"] --> C2["64, Tanh"] --> C3["Critic: 1 guess at future reward"]
+```
+
 | | Pilot | Critic |
 |---|---|---|
 | Job | Choose an action | Guess how much reward is still to come |
@@ -112,6 +121,8 @@ probabilities, then scores the change:
 | 0.28 | 1.12 | 1.12 | 22.4 |
 | 0.30 | 1.2 | 1.2 | 24 |
 | 0.40 | 1.6 | **1.2** | **24** |
+
+<img src="../charts/clipping.png" alt="Line chart: the score rises until the new probability reaches 0.30, then stays flat" width="560">
 
 Going from 0.25 to 0.30 raises the score. Going on to 0.40 gains nothing, so this
 step gives the pilot no reason to move further. If the action still looks good in

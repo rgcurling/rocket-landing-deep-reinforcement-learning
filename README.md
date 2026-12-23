@@ -1,6 +1,6 @@
 # Rocket landing with deep reinforcement learning
 
-<img src="charts/landing.gif" alt="A rocket descends, straightens up and lands between two flags" width="300">
+<img src="charts/landing.gif" alt="A rocket descends, straightens up and lands between two flags" width="360">
 
 **Can I teach a small neural network to land a rocket using a reward I designed
 myself?** Yes. After 3,000,000 training steps, three of my eight rewards land on
@@ -34,18 +34,37 @@ I built this with Claude's help. Claude wrote the code and ran the experiments.
 I designed the rewards, with help choosing the changes from v4a onward. The full
 log, including my wrong guesses, is in [STORY.md](STORY.md).
 
-- **Training time mattered most.** At 1,000,000 steps, none of my rewards
-  averaged more than 5.3. The simulator's own reward got there much sooner.
-- **v5a, v5b, v6 and builtin all work at 3,000,000 steps.** Three runs each are
-  too few to say which of them is best.
-- **Moving the pad:** landings drop as the pad nears the edge, and all four did
-  worse on the left than on the right. I haven't worked out why.
+### What went wrong first
 
-Two films from the same start: [v1 diving into the pad](videos/v1_10000.mp4) and
-[v5a crossing the screen to a pad at the left edge](videos/moved_pad/v5a_3m_10000_pad-0.8.mp4).
+<img src="charts/failures.gif" alt="Three failed flights side by side: v1 crashes into the pad, v3 sinks slowly until time runs out, v4a climbs off the screen" width="760">
+
+After 1,000,000 steps, each reward had taught the pilot something I didn't mean.
+v1 paid for getting closer, and it dived. v3 added a big crash penalty and points
+for slowing down, and it came down too slowly to finish. v4a made crashing
+cheaper, and it flew away.
+
+### Training time mattered most
+
+<img src="charts/learning.png" alt="Nine line charts of landings against training steps. The simulator's reward takes off before 1 million steps. v5a, v5b and v6 take off after it. v1, v2 and v4a stay at zero." width="760">
+
+At 1,000,000 steps, none of my rewards averaged more than 5.3 landings out of
+100. The simulator's own reward got there much sooner. By 3,000,000 steps v5a,
+v5b, v6 and builtin all work, and three runs each are too few to say which is
+best.
+
+### Moving the pad
+
+<img src="charts/three_pads.gif" alt="The same pilot landing on a pad at the left edge, in the middle and at the right edge" width="760">
+
+This is one v5a pilot with no retraining. Landings drop as the pad nears the edge,
+and all four rewards did worse on the left than on the right. I haven't worked out
+why.
+
+### The files
 
 The rewards are in [rewards.py](rewards.py), and the scores are in
-[results.csv](results.csv) and [moved_pad.csv](moved_pad.csv).
+[results.csv](results.csv), [learning.csv](learning.csv) and
+[moved_pad.csv](moved_pad.csv). Films of whole flights are in [videos/](videos/).
 
 ## Run it
 
@@ -65,11 +84,11 @@ the seed in the name, such as `v5b_3m_seed1`. Trained networks aren't in this
 repo, so train a pilot before you score or film it.
 
 The moved pad test needs v5a, v5b, v6 and builtin trained with `3m` on seeds 0,
-1 and 2:
+1 and 2. The charts and GIFs are drawn from files already in this repo:
 
 ```bash
 uv run python moved_pad.py
-uv run --with matplotlib python moved_pad_chart.py
+uv run --with matplotlib python visuals.py
 ```
 
 Tests:
