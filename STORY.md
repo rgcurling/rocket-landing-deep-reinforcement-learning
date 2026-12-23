@@ -214,3 +214,7 @@ lose 100 per unit of speed gained."
 reports.
 
 v3 was committed before training and is not changed afterward.
+
+**Prediction (exact words):** "I think 10, because I have over guesed on my
+others and want to realatistc." Out of 100, on the pad. Given after training
+finished but before anyone had looked at any results.
