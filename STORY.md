@@ -346,3 +346,36 @@ Both were committed before training and are not changed afterward.
 needed to stop so I am going to go bold and say 65. Verison A I am not hopeful
 so I will say 5." Logged as v5b 65 and v5a 5, out of 100 on the pad. Given after
 training finished but before anyone had looked at any results.
+
+**Flights shown before the scores:** seed 10000 for both, seed 0 pilots.
+videos/v5a_10000.mp4 hovered near the top of the screen and timed out.
+videos/v5b_10000.mp4 climbed off the top of the screen and timed out.
+
+**Reaction (exact words):** "those were not promising at all I would say"
+
+**Result:** predictions were 5 on the pad for v5a and 65 for v5b. v5a landed 0,
+16 and 0, an average of 5.3. v5b landed 0, 0 and 1. 100 flights each:
+
+| Pilot | On pad | Landed off pad | Hit ground | Left screen | Timed out | Mean length |
+|---|---|---|---|---|---|---|
+| v5a, seed 0 | 0 | 0 | 0 | 0 | 100 | 1000 |
+| v5a, seed 1 | 16 | 6 | 10 | 0 | 68 | 933 |
+| v5a, seed 2 | 0 | 0 | 0 | 0 | 100 | 1000 |
+| v5b, seed 0 | 0 | 0 | 0 | 0 | 100 | 1000 |
+| v5b, seed 1 | 0 | 1 | 0 | 0 | 99 | 999 |
+| v5b, seed 2 | 1 | 0 | 0 | 0 | 99 | 1000 |
+
+**What the numbers show:**
+- v5a seed 1 has the most pad landings of any of our pilots (16, v3 seed 0 had
+  14). 17 of its 22 landings were upright.
+- 25 of v5a seed 1's 68 timeouts had both legs down on the final step, all
+  inside the pad, with 1 to 239 steps of unbroken contact, median 17. No other
+  v5 pilot had any.
+- Median final height of the timed out flights that never had both legs down:
+  v5a 1.23, 0.11 and 3.33, v5b 2.37, 0.18 and 0.20 (seeds 0, 1 and 2).
+
+**Paid landings during training:** 0 for all six pilots. There were 5 landings
+(v5a 1, 1, 1 and v5b 0, 2, 0), none upright. Counted by replaying the training
+runs, which ended in identical networks.
+
+Both rewards are unchanged since the commit before training. Not explained yet.
