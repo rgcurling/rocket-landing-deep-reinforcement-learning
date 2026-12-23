@@ -133,3 +133,27 @@ v1 was committed before training and is not changed afterward.
 **Prediction (exact words):** "45, because I think it will usually go for the
 big landing reward". Out of 100, on the pad. Given after training finished but
 before anyone had looked at any results.
+
+**Flight shown before the scores:** seed 10000, videos/v1_10000.mp4. Crashed in
+the middle of the pad after 70 steps.
+
+**Reaction (exact words):** "It looks like the rocket is almsot crash landing
+onto the spot aggregisvely"
+
+**Result:** v1 failed. The prediction was 45 on the pad.
+
+| Pilot | On pad | Landed | Crashed | Timed out |
+|---|---|---|---|---|
+| v1, seed 0 | 5 | 5 | 95 | 0 |
+| v1, seed 1 | 1 | 1 | 98 | 1 |
+| v1, seed 2 | 1 | 1 | 99 | 0 |
+
+**What the numbers show:**
+- The first 50 scoring flights of each pilot all ended within the pad's width.
+- The training logs show no landings on any seed, so in the logged flights the
+  1000 point landing reward was never paid. The few landings above happened in
+  scoring, where the pilot always picks its favourite action.
+- Points for moving closer averaged about 139 per flight for v1. The builtin
+  pilot's flights would have earned about 138 for the same part.
+
+v1 is unchanged since the commit before training.
